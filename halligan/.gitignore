@@ -13,6 +13,26 @@ checkpoints
 facebookresearch_dinov2_main
 trusted_list
 models-*
+
+# Model package contents downloaded by get_models.sh (the models.zip from
+# HuggingFace). These are NOT source we maintain; they are fetched at setup time
+# into halligan/models/. The weights are already ignored above (*.pt, hub,
+# checkpoints, etc.); these rules cover the source modules + vendored CLIP that
+# the zip also drops in, so they stop showing up as untracked.
+# Note: models/__init__.py is a tracked upstream placeholder, so it is NOT
+# listed here (a .gitignore entry cannot ignore an already-tracked file). Its
+# local rewrite by get_models.sh is hidden with `git update-index
+# --skip-worktree halligan/halligan/models/__init__.py` instead.
+/halligan/models/clip.py
+/halligan/models/detector.py
+/halligan/models/model.py
+/halligan/models/segmenter.py
+/halligan/models/CLIP/
+
 # pixi environments
 .pixi
 *.egg-info
+
+# Generated request payload from the manual test harness (may hold a live CDP
+# target id; regenerated each run). The harness scripts themselves ARE tracked.
+manual_test/request.json

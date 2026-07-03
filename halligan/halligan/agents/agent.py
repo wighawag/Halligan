@@ -42,8 +42,12 @@ class GPTAgent(Agent):
         images: Optional[list[Image.Image]] = [],
         image_captions: Optional[list[str]] = []
     ) -> tuple[str, Metadata]:
-        user_prompt = [{"type": "text", "text": prompt}]
-        
+        # IMAGES FIRST, then the instruction text. Vision+code grounding is
+        # stronger when the model sees the images BEFORE the long instruction
+        # (it attends to the visual context first, then reasons/codes over it),
+        # rather than reading a wall of text and only then looking. Each image is
+        # still preceded by its caption so the model can refer to "Frame i".
+        user_prompt = []
         for image, image_caption in zip(images, image_captions):
             bytes = io.BytesIO()
             image.save(bytes, format="JPEG")
@@ -56,6 +60,7 @@ class GPTAgent(Agent):
                 "type": "image_url",
                 "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"}
             })
+        user_prompt.append({"type": "text", "text": prompt})
 
         self.history.append({"role": "user", "content": user_prompt})
 

@@ -22,3 +22,8 @@ ${vision_tools}
 3. Compose the solution without referencing the possible answer in the objective (e.g., flowers -> icon).
 4. You should implement all placeholders. 
 5. Exact match (==) is illegal because there are error and variance in the tools.
+6. SUBMIT to finish: if any frame or element is marked NEXT (a submit/verify/skip control), call click(...) on it EXACTLY ONCE and ONLY as the VERY LAST statement of solve(), AFTER all select()s. Never click NEXT at the start or middle of solve() (that submits before you have answered). Do this even if you selected nothing. Omit it only when the challenge submits automatically (e.g. a slider released or an item dropped).
+7. Toggling: a SELECTABLE choice is a TOGGLE. select() it AT MOST ONCE; selecting the same choice twice DESELECTS it. Never re-select a choice you already selected (e.g. in a second verification pass).
+8. Reference matching: when the task is to match a reference, the reference may CONTAIN or DEPICT the target object among other things. Compare on the target object/feature itself, not on the whole reference image as one picture. Phrase compare()/ask() about that object (e.g. compare(images, "contains the same object as the reference", reference)).
+9. Use each tool result; do not select() blindly. If a comparison/answer yields no positives, prefer the NEXT/Skip control over selecting arbitrary choices.
+10. Write REAL code for THESE frames. The example above is illustrative ONLY: do not copy it. Use only variables you define and the actual frames[...] given to you; never reference undefined names like `choices`, `landscapes`, or `reference_image` unless you assigned them from the real frames first.
